@@ -20,8 +20,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // The fork's own signing key, handed in by CI (GitHub Secrets). Never committed.
+    def keystoreFile = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (keystoreFile) {
+            own {
+                storeFile file(keystoreFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystoreFile) {
+                signingConfig signingConfigs.own
+            }
             minifyEnabled false
             // The plugin's own META-INF/version-control-info.textproto. The release machine builds
             // outside a git checkout, so it only ever said NO_SUPPORTED_VCS_FOUND.

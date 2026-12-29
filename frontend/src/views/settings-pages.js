@@ -84,6 +84,8 @@ export const onRoot = (page, ctx) => pageVisible(page, ctx) && !(page === 'zepp'
  * runs on the server, set up by its admin).
  */
 export function pageVisible(page, ctx) {
+  // This fork is "just training": there is nothing to choose.
+  if (page === 'modules') return false
   // A page of a module that is off (ctx.mod answers isOn for this profile; absent: all on).
   if (PAGES[page]?.mod && ctx.mod && !ctx.mod(PAGES[page].mod)) return false
   if (page === 'reminders') return !!(ctx.user || ctx.mobile)
