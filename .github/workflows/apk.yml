@@ -1,6 +1,5 @@
 name: APK offline
 on:
-  push:
   workflow_dispatch:
 jobs:
   apk:
