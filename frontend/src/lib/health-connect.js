@@ -210,9 +210,8 @@ export function healthRecords(S, { nameOf, speedUnit, kcal = false, segments = f
     sessions: (S?.workouts || []).filter(w => !isImportedWorkout(w)).map(w => keptSession(S, w, o, now)).filter(Boolean),
     // A weigh-in read from the hub (`src`, lib/health-read.js) is already there: never written back.
     // Every weigh-in of a day with several (lib/weigh-ins.js), each at its own time.
-    weights: (S?.bodyweight || []).flatMap(b => (Array.isArray(b?.ins)
-      ? readingsOf(b).filter(r => !r.src).map(r => weightRecord(b, unit, r, now))
-      : b?.src ? [] : [weightRecord(b, unit, null, now)])).filter(Boolean),
+    // Body weight is not tracked in this fork: only workouts go to the health store.
+    weights: []
   }
 }
 

@@ -2415,6 +2415,8 @@ export default {
   "Body fat": "Lemak tubuh",
   "Health Connect": "Health Connect",
   "Write to Health Connect": "Tulis ke Health Connect",
+  "Finished workouts, from this phone only.": "Sesi latihan yang selesai, hanya dari ponsel ini.",
+  "openGym reads only while it is open: heart rate for workouts of the last day.": "openGym hanya membaca saat dibuka: detak jantung untuk latihan sehari terakhir.",
   "Finished workouts and weigh-ins, from this phone only.": "Sesi latihan yang selesai dan catatan berat badan, hanya dari ponsel ini.",
   "Open Health Connect": "Buka Health Connect",
   "Install Health Connect to share workouts and weigh-ins with other apps.": "Instal Health Connect untuk berbagi latihan dan penimbangan dengan aplikasi lain.",

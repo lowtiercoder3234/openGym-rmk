@@ -19,7 +19,10 @@ export const OFFLINE_OFF_MODULES = ['coach', 'integrations', 'community']
 // opennutrition: the sister-app link (lib/sister-nutrition.js, gm-hooks) talks to another server.
 export const OFFLINE_OFF_CARDS = ['hevy', 'strava', 'webdav', 'calendar', 'webhook', 'coach', 'mcp', 'opennutrition']
 
-let offline = false
+// This fork is offline only and keeps to training: always on, whatever the flavour says.
+export const LEAN_OFF_MODULES = [...OFFLINE_OFF_MODULES, 'body', 'motivation', 'seasonal', 'checkin', 'watch', 'videos', 'strength']
+let offline = true
+setUnavailableModules(LEAN_OFF_MODULES)
 const subs = new Set()
 
 /** Whether this is openGym Offline, the build without the INTERNET permission. */
@@ -28,13 +31,7 @@ export const offlineBuild = () => offline
 /** Whether something that needs the network may be offered in this build. */
 export const networkBuilt = () => !offline
 
-export function setOfflineBuild(v) {
-  v = !!v
-  if (v === offline) return
-  offline = v
-  setUnavailableModules(v ? OFFLINE_OFF_MODULES : [])
-  subs.forEach(fn => { try { fn() } catch { /* a listener's own trouble */ } })
-}
+export function setOfflineBuild() {}
 
 export function subscribeBuildCaps(fn) {
   subs.add(fn)
