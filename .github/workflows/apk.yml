@@ -18,6 +18,9 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/opengym.p12"
       - run: npm ci && npm run build:mobile
         working-directory: frontend
+      # The clips live in the Opengym Media app, not in this APK.
+      - run: rm -rf app/src/main/assets/public/exercise-media/clip
+        working-directory: frontend/android
       - run: chmod +x gradlew && ./gradlew :app:assembleOfflineRelease
         working-directory: frontend/android
         env:

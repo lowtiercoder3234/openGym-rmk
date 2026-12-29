@@ -1,0 +1,32 @@
+// Opengym Media: only holds the exercise clips and hands them to Opengym (same signing key).
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "ch.duartesantos.opengym.media"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "ch.duartesantos.opengym.media"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1"
+    }
+    def keystoreFile = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (keystoreFile) {
+            own {
+                storeFile file(keystoreFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (keystoreFile) {
+                signingConfig signingConfigs.own
+            }
+        }
+    }
+}
