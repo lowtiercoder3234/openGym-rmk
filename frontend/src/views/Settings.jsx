@@ -2292,7 +2292,7 @@ function HealthConnectCard({ S, toast, android, page = false }) {
     } catch { toast(c.failed) }
     setBusy(false)
   }
-  const reading = h.readHr || h.readWeight || h.readBody || h.readVitals || h.readSport
+  const reading = h.readHr
 
   // Off can mean two things for what is already there, so it asks; closing the sheet keeps it on.
   const askOff = () => menuSheet({
@@ -2306,9 +2306,9 @@ function HealthConnectCard({ S, toast, android, page = false }) {
 
   return (
     <Section title={c.section}
-      footer={[h.on && c.footer, h.on && ios && airpods && t('AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.'), reading && (h.readWeight && h.wHistory ? t('openGym reads only while it is open: heart rate for workouts of the last day, weigh-ins of the last year. Older workouts stay as they are.') : t('openGym reads only while it is open: heart rate for workouts of the last day, weigh-ins of the last 30 days. Older workouts stay as they are.'))].filter(Boolean).join(' ') || null}>
+      footer={[h.on && c.footer, h.on && ios && airpods && t('AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.'), reading && t('openGym reads only while it is open: heart rate for workouts of the last day.')].filter(Boolean).join(' ') || null}>
       <Row icon="heart" iconTint="var(--red)" title={c.write}
-        subtitle={t('Finished workouts and weigh-ins, from this phone only.')}>
+        subtitle={t('Finished workouts, from this phone only.')}>
         <Switch checked={!!h.on} disabled={busy} onChange={v => (v ? turnOn() : askOff())} />
       </Row>
       {h.on && h.error === 'permission' && <Row icon="warning" iconTint="var(--orange)"
@@ -2316,32 +2316,6 @@ function HealthConnectCard({ S, toast, android, page = false }) {
       <Row icon="heart" iconTint="var(--red)" title={t('Heart rate from your watch')}
         subtitle={t('After a workout, each set gets the heart rate your watch saved. Garmin, Fitbit, Galaxy Watch and friends welcome.')}>
         <Switch checked={!!h.readHr} disabled={busy} onChange={toggleRead('hr')} />
-      </Row>
-      <Row icon="scale" iconTint="var(--teal)" title={t('Weigh-ins from other apps')}
-        subtitle={t('Your smart scale’s weigh-ins land here. One you type in yourself always wins.')}>
-        <Switch checked={!!h.readWeight} disabled={busy} onChange={toggleRead('weight')} />
-      </Row>
-      <Row icon="scale" iconTint="var(--purple)" title={t('Body composition from your scale')}
-        subtitle={ios || !bodyExtrasReadable(caps) ? t('Body fat and lean mass, as your scale saved them. Shown under Body measurements, never mixed into what you log.') : t('Body fat, lean mass, bone mass, body water and BMR, as your scale saved them. Shown under Body measurements, never mixed into what you log.')}>
-        <Switch checked={!!h.readBody} disabled={busy} onChange={toggleRead('body')} />
-      </Row>
-      {/* Vitals (v1.4.5, lib/vitals.js): what the Daily form card and the check-in use. Explained
-          before the system's own dialog, which asks for each of the four on its own. */}
-      {vitalsReadable(caps) && <Row icon="moon" iconTint="var(--indigo)" title={t('Sleep, resting heart rate, HRV and steps')}
-        subtitle={t('For the Daily form card in Stats and your check-in. Read on this phone only, never sent anywhere.')}>
-        <Switch checked={!!h.readVitals} disabled={busy} onChange={v => (v
-          ? confirmSheet({ title: t('Read your vitals?'),
-            message: ios
-              ? t('openGym asks Apple Health for your sleep, resting heart rate, heart rate variability and steps. Allow the ones you like. They stay on this phone, in openGym’s own file, and never go to a server.')
-              : t('openGym asks Health Connect for your sleep, resting heart rate, heart rate variability and steps. Allow the ones you like. They stay on this phone, in openGym’s own file, and never go to a server.'),
-            confirmText: t('Continue'), onConfirm: () => toggleRead('vitals')(true) })
-          : toggleRead('vitals')(false))} />
-      </Row>}
-      {/* Sport (v1.4.5, gm-hooks, lib/activities.js): runs, rides and matches other apps saved,
-          as activities in the calendar and the recovery map. openGym's own workouts stay out. */}
-      <Row icon="figureRun" iconTint="var(--blue)" title={t('Runs, rides and matches from other apps')}
-        subtitle={t('Strava, your watch, Runna and friends: their sessions show in your calendar and tire the right muscles. No sets, no volume.')}>
-        <Switch checked={!!h.readSport} disabled={busy} onChange={toggleRead('sport')} />
       </Row>
       {/* The Apple Watch's Zones page: max heart rate from the age, a watch setting (show.zones).
           On asks Apple Health (the watch app shares this app's permissions), or opens it once answered. */}
@@ -2354,7 +2328,7 @@ function HealthConnectCard({ S, toast, android, page = false }) {
       </Row>}
       {reading && h.readError === 'permission' && <Row icon="warning" iconTint="var(--orange)"
         title={t('Permission withdrawn. Tap to allow again')} accessory="chevron"
-        onClick={() => toggleRead(h.readHr ? 'hr' : h.readWeight ? 'weight' : h.readBody ? 'body' : h.readVitals ? 'vitals' : 'sport')(true)} />}
+        onClick={() => toggleRead('hr')(true)} />}
       {(h.on || reading) && <Row icon="list" iconTint="var(--blue)" title={c.open}
         accessory="chevron" onClick={() => openHealthConnect().catch(() => {})} />}
     </Section>

@@ -134,7 +134,6 @@ public class HealthConnectPlugin extends Plugin {
     private static Set<String> permissions() {
         Set<String> p = new HashSet<>();
         p.add(WRITE_EXERCISE);
-        p.add(WRITE_WEIGHT);
         return p;
     }
 

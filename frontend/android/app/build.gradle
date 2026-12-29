@@ -75,7 +75,6 @@ android {
     productFlavors {
         sideload {
             dimension = "channel"
-            isDefault = true
             buildConfigField "String", "CHANNEL", '"sideload"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
@@ -92,9 +91,10 @@ android {
         }
         offline {
             dimension = "channel"
+            isDefault = true
             applicationIdSuffix ".offline"
             buildConfigField "String", "CHANNEL", '"offline"'
-            buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
+            buildConfigField "boolean", "BACKGROUND_LOCATION", "false"
         }
     }
     // The Wear OS link (WatchBridgePlugin, WatchListenerService) talks to the watch through the
