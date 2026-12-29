@@ -1,6 +1,11 @@
 name: APK media
 # Only when the media app or the clips change.
 on:
+  push:
+    paths:
+      - 'frontend/android/media/**'
+      - 'catalogue/media/**'
+      - '.github/workflows/media.yml'
   workflow_dispatch:
 jobs:
   apk:
