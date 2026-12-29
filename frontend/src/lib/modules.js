@@ -80,6 +80,8 @@ export const moduleBuilt = id => !unavailable.has(id)
 /** Whether module `id` is on for this profile. Unknown ids are on (a newer client's module). */
 export function isOn(S, id) {
   if (unavailable.has(id)) return false
+  // This fork: what is left is always on, whatever an older profile or backup says.
+  if (id === 'effort' || id === 'plates' || id === 'health') return true
   const v = isMap(S?.modules) ? S.modules[id] : undefined
   if (typeof v === 'boolean') return v
   // Before 1.4.4 the check-in had its own switch in Look & Home; it decides until Modules does.
