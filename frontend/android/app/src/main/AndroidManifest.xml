@@ -102,7 +102,6 @@
     <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
 
     <queries>
-        <provider android:authorities="ch.duartesantos.opengym.media" />
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
